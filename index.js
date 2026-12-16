@@ -8,6 +8,23 @@ import {
 } from "discord.js";
 import axios from "axios";
 import * as cheerio from "cheerio";
+import dns from "node:dns";
+import http from "node:http";
+import https from "node:https";
+
+const dnsResolver = new dns.Resolver();
+dnsResolver.setServers(["8.8.8.8", "1.1.1.1"]);
+
+const customLookUp = (hostname, options, callback) => {
+  dnsResolver.resolve4(hostname, (err, addresses) => {
+    if (err) return callback(err);
+    callback(null, addresses[0], 4);
+  });
+};
+
+axios.defaults.httpAgent = new http.Agent({ lookup: customLookUp });
+axios.defaults.httpsAgent = new https.Agent({ lookup: customLookUp });
+
 let intervalSendID = null; //переменная для запуска и остановки setInterval()
 
 let lastStorageID = null; // переменная для хранения последнего id карточки новости
@@ -152,7 +169,7 @@ async function SendNews(channel) {
 
     channel.send({ embeds: [embed] });
   } catch (error) {
-    console.error("произошла ошибка заргузки сайта");
+    console.error("произошла ошибка загрузки сайта");
     console.error(error.stack);
   }
 }
