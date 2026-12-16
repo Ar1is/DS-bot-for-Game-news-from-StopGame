@@ -16,8 +16,21 @@ const dnsResolver = new dns.Resolver();
 dnsResolver.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const customLookUp = (hostname, options, callback) => {
+  if (typeof options === "function") {
+    callback = options;
+    options = {};
+  }
+
   dnsResolver.resolve4(hostname, (err, addresses) => {
     if (err) return callback(err);
+
+    if (options && options.all) {
+      return callback(
+        null,
+        addresses.map((address) => ({ address, family: 4 })),
+      );
+    }
+
     callback(null, addresses[0], 4);
   });
 };
