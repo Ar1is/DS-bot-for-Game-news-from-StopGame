@@ -152,7 +152,7 @@ async function SendNews(channel) {
 
     channel.send({ embeds: [embed] });
   } catch (error) {
-    console.log("произошла ошибка заргузки сайта");
+    console.error("произошла ошибка заргузки сайта");
     console.error(error.stack);
   }
 }
