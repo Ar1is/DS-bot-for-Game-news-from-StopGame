@@ -1,7 +1,6 @@
 import { Client, Events, GatewayIntentBits, MessageFlags } from "discord.js";
 import { SendNews } from "./StopGameNews.js";
 import { GazetaParse } from "./gazetaParse.js";
-import "./deploy-commands.js";
 
 const timers = new Map(); //переменная для запуска и остановки setInterval()
 
