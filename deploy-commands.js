@@ -10,6 +10,10 @@ const commands = [
     name: "start",
     description: "start bot message",
   },
+  {
+    name: "gazetastart",
+    description: "Команда рассылающая новость о новой газете",
+  },
 ];
 
 const rest = new REST({ version: "10" }).setToken(process.env.BOT_TOKEN);

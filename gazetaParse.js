@@ -1,0 +1,55 @@
+import { EmbedBuilder } from "discord.js";
+import axios from "axios";
+import Papa from "papaparse";
+
+const embed2 = new EmbedBuilder();
+let nowDataGazeta = null;
+export async function GazetaParse(channel) {
+  try {
+    const url =
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vSn6qDjTQ3PiObOmzzxC-MRi69filLtXK8Ks_oXprKGIipoOrA_CxJrrfzEP64V2IibtkO1A-3raOwg/pub?output=csv";
+
+    const response = await axios.get(url);
+
+    const result = Papa.parse(response.data, {
+      header: true,
+      skipEmptyLines: true,
+    });
+
+    if (nowDataGazeta === null) {
+      nowDataGazeta = result.data.length;
+      return;
+    }
+
+    if (nowDataGazeta === result.data.length) {
+      return;
+    }
+
+    if (result.data.length > nowDataGazeta) {
+      nowDataGazeta = result.data.length;
+      embed2
+        .setColor("#630b0b")
+        .setTitle("📰 НОВЫЙ ВЫПУСК УЖЕ ВЫШЕЛ!")
+        .setURL("https://gazeta.fun/") // Делает заголовок кликабельной ссылкой
+        .setDescription(
+          [
+            "Уважаемые <@&957507659517526067>!\n\n" +
+              "> 📖 **Свежий** выпуск газеты **«БУДНИ ВИКИНГОВ»** уже ждёт своих читателей!\n" +
+              "> ⚔️ Узнайте, какие события произошли на землях **PARADOX**, чем занимались другие **Викинги** и какие **истории** попали на **страницы нашей газеты.**\n\n" +
+              "🌐 **[ЧИТАТЬ НОВЫЙ ВЫПУСК](https://gazeta.fun/)**\n\n" +
+              "<:paradox:123456789012345678> **Не пропускайте новости и истории нашего мира. Приятного чтения, Викинги!** 🔥",
+          ].join("\n"),
+        );
+
+      await channel.send({
+        content: `<@&957507659517526067>`,
+        embeds: [embed2],
+      });
+    } else {
+      nowDataGazeta = result.data.length;
+    }
+  } catch (error) {
+    console.log("Ошибка при запуске функции gazetaNews");
+    console.error(error);
+  }
+}
