@@ -89,7 +89,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         console.log("Канал с указанным айди не найден в кеше бота!");
         return await interaction.reply({
           content:
-            "Ошибка: не удалось найти новостной канал. Проверь CHANNEL_ID",
+            "Ошибка: не удалось найти новостной канал. Проверь CHANNEL_GAZETA_ID",
           flags: MessageFlags.Ephemeral,
         });
       }
