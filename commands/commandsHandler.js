@@ -5,28 +5,36 @@ import { gazetaParse } from "./commandsScript/gazetaparse.js";
 import { chatParse } from "./commandsScript/parsegamechat.js";
 
 // --- НОВОСТИ ---
-export async function startSendNewsScript(interaction, timers) {
+export async function startSendNewsScript(interaction, timers, silent = false) {
   const channel = interaction.client.channels.cache.get(process.env.CHANNEL_ID);
 
   if (!channel) {
     console.log("Канал с указанным айди не найден в кеше бота!");
-    return await interaction.reply({
-      content: "Ошибка: не удалось найти новостной канал. Проверь CHANNEL_ID",
-      flags: MessageFlags.Ephemeral,
-    });
+    if (!silent) {
+      await interaction.reply({
+        content: "Ошибка: не удалось найти новостной канал. Проверь CHANNEL_ID",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+    return "❌ Новости: не найден канал (проверь CHANNEL_ID)";
   }
 
   if (timers.has("news")) {
-    return await interaction.reply({
-      content: "Новости уже активны, их не нужно запускать повторно.",
+    if (!silent) {
+      await interaction.reply({
+        content: "Новости уже активны, их не нужно запускать повторно.",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+    return "⚠️ Новости: уже запущены";
+  }
+
+  if (!silent) {
+    await interaction.reply({
+      content: "Бот начал рассылать новости.",
       flags: MessageFlags.Ephemeral,
     });
   }
-
-  await interaction.reply({
-    content: "Бот начал рассылать новости.",
-    flags: MessageFlags.Ephemeral,
-  });
 
   await sendNews(channel);
 
@@ -49,50 +57,69 @@ export async function startSendNewsScript(interaction, timers) {
   }, 900000);
 
   timers.set("news", newsInternal);
+  return "✅ Новости: запущены";
 }
 
-export async function stopSendNewsScript(interaction, timers) {
+export async function stopSendNewsScript(interaction, timers, silent = false) {
   if (timers.has("news")) {
-    await interaction.reply({
-      content: "Бот перестал рассылать новости.",
-      flags: MessageFlags.Ephemeral,
-    });
     clearInterval(timers.get("news"));
     timers.delete("news");
+    if (!silent) {
+      await interaction.reply({
+        content: "Бот перестал рассылать новости.",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+    return "✅ Новости: остановлены";
   } else {
-    await interaction.reply({
-      content: "Новости уже остановлены, их не нужно останавливать повторно.",
-      flags: MessageFlags.Ephemeral,
-    });
+    if (!silent) {
+      await interaction.reply({
+        content: "Новости уже остановлены, их не нужно останавливать повторно.",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+    return "⚠️ Новости: уже были остановлены";
   }
 }
 
 // --- ГАЗЕТА ---
-export async function startGazetaParseScript(interaction, timers) {
+export async function startGazetaParseScript(
+  interaction,
+  timers,
+  silent = false,
+) {
   const gazetaChannel = interaction.client.channels.cache.get(
     process.env.CHANNEL_GAZETA_ID,
   );
 
   if (!gazetaChannel) {
     console.log("Канал с указанным айди не найден в кеше бота!");
-    return await interaction.reply({
-      content:
-        "Ошибка: не удалось найти канал газеты. Проверь CHANNEL_GAZETA_ID",
-      flags: MessageFlags.Ephemeral,
-    });
+    if (!silent) {
+      await interaction.reply({
+        content:
+          "Ошибка: не удалось найти канал газеты. Проверь CHANNEL_GAZETA_ID",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+    return "❌ Газета: не найден канал (проверь CHANNEL_GAZETA_ID)";
   }
 
   if (timers.has("gazeta")) {
-    return await interaction.reply({
-      content: "Газета уже активна, её не нужно запускать повторно.",
+    if (!silent) {
+      await interaction.reply({
+        content: "Газета уже активна, её не нужно запускать повторно.",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+    return "⚠️ Газета: уже запущена";
+  }
+
+  if (!silent) {
+    await interaction.reply({
+      content: "Бот начал выводить оповещение газеты.",
       flags: MessageFlags.Ephemeral,
     });
   }
-
-  await interaction.reply({
-    content: "Бот начал выводить оповещение газеты.",
-    flags: MessageFlags.Ephemeral,
-  });
 
   await gazetaParse(gazetaChannel);
 
@@ -109,32 +136,50 @@ export async function startGazetaParseScript(interaction, timers) {
   }, 300000);
 
   timers.set("gazeta", gazetaInternal);
+  return "✅ Газета: запущена";
 }
 
-export async function stopGazetaParseScript(interaction, timers) {
+export async function stopGazetaParseScript(
+  interaction,
+  timers,
+  silent = false,
+) {
   if (timers.has("gazeta")) {
-    await interaction.reply({
-      content: "Бот перестал рассылать газеты.",
-      flags: MessageFlags.Ephemeral,
-    });
     clearInterval(timers.get("gazeta"));
     timers.delete("gazeta");
+    if (!silent) {
+      await interaction.reply({
+        content: "Бот перестал рассылать газеты.",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+    return "✅ Газета: остановлена";
   } else {
-    await interaction.reply({
-      content:
-        "Отправка газеты уже остановлена, её не нужно останавливать повторно.",
-      flags: MessageFlags.Ephemeral,
-    });
+    if (!silent) {
+      await interaction.reply({
+        content:
+          "Отправка газеты уже остановлена, её не нужно останавливать повторно.",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+    return "⚠️ Газета: уже была остановлена";
   }
 }
 
 // --- ЛОГИ ЧАТА ---
-export async function startChatParseScript(interaction, timers) {
+export async function startChatParseScript(
+  interaction,
+  timers,
+  silent = false,
+) {
   if (timers.has("logsChat")) {
-    return await interaction.reply({
-      content: "Сбор логов уже активен, его не нужно запускать повторно.",
-      flags: MessageFlags.Ephemeral,
-    });
+    if (!silent) {
+      await interaction.reply({
+        content: "Сбор логов уже активен, его не нужно запускать повторно.",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+    return "⚠️ Логи чата: уже запущены";
   }
 
   const logsSendChannel = interaction.client.channels.cache.get(
@@ -146,17 +191,22 @@ export async function startChatParseScript(interaction, timers) {
 
   if (!chatGameChannel || !logsSendChannel) {
     console.log("Канал с указанным айди не найден в кеше бота!");
-    return await interaction.reply({
-      content:
-        "Ошибка: не удалось найти канал. Проверь GAMECHAT_CHANNEL_ID и SENDING_DATA_CHANNEL_ID",
+    if (!silent) {
+      await interaction.reply({
+        content:
+          "Ошибка: не удалось найти канал. Проверь GAMECHAT_CHANNEL_ID и SENDING_DATA_CHANNEL_ID",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+    return "❌ Логи чата: не найден один из каналов";
+  }
+
+  if (!silent) {
+    await interaction.reply({
+      content: "Бот начал парсить и выводить логи.",
       flags: MessageFlags.Ephemeral,
     });
   }
-
-  await interaction.reply({
-    content: "Бот начал парсить и выводить логи.",
-    flags: MessageFlags.Ephemeral,
-  });
 
   const parseInternal = cron.schedule(
     "59 23 * * *",
@@ -197,35 +247,53 @@ export async function startChatParseScript(interaction, timers) {
   );
 
   timers.set("logsChat", parseInternal);
+  return "✅ Логи чата: запущены";
 }
 
-export async function stopChatParseScript(interaction, timers) {
+export async function stopChatParseScript(interaction, timers, silent = false) {
   const task = timers.get("logsChat");
 
   if (!task) {
-    return await interaction.reply({
-      content: "Сбор логов сейчас не запущен.",
-      flags: MessageFlags.Ephemeral,
-    });
+    if (!silent) {
+      await interaction.reply({
+        content: "Сбор логов сейчас не запущен.",
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+    return "⚠️ Логи чата: уже были остановлены";
   }
 
   task.stop();
   timers.delete("logsChat");
 
-  await interaction.reply({
-    content: "Сбор логов остановлен.",
-    flags: MessageFlags.Ephemeral,
-  });
+  if (!silent) {
+    await interaction.reply({
+      content: "Сбор логов остановлен.",
+      flags: MessageFlags.Ephemeral,
+    });
+  }
+  return "✅ Логи чата: остановлены";
 }
 
 export async function allStartScript(interaction, timers) {
-  await startChatParseScript(interaction, timers);
-  await startGazetaParseScript(interaction, timers);
-  await startChatParseScript(interaction, timers);
+  await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+
+  await startChatParseScript(interaction, timers, true);
+  await startGazetaParseScript(interaction, timers, true);
+  await startChatParseScript(interaction, timers, true);
+
+  await interaction.editReply({
+    content: `**Результат общего запуска:**\n${newsStatus}\n${gazetaStatus}\n${logsStatus}`,
+  });
 }
 
 export async function allStopScript(interaction, timers) {
-  await stopChatParseScript(interaction, timers);
-  await stopGazetaParseScript(interaction, timers);
-  await stopChatParseScript(interaction, timers);
+  await stopChatParseScript(interaction, timers, true);
+  await stopGazetaParseScript(interaction, timers, true);
+  await stopChatParseScript(interaction, timers, true);
+
+  await interaction.reply({
+    content: `**Результат общей остановки:**\n${newsStatus}\n${gazetaStatus}\n${logsStatus}`,
+    flags: MessageFlags.Ephemeral,
+  });
 }

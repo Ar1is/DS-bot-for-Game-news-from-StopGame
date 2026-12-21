@@ -30,9 +30,11 @@ client.on(Events.InteractionCreate, async (interaction) => {
     if (!interaction.isChatInputCommand()) return;
 
     switch (interaction.commandName) {
-      case "start": {
-        await startSendNewsScript(interaction, timers);
-      }
+      case "start":
+        {
+          await startSendNewsScript(interaction, timers);
+        }
+        break;
       case "stop": {
         await stopSendNewsScript(interaction, timers);
         break;
