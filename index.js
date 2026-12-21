@@ -7,6 +7,8 @@ import {
   stopGazetaParseScript,
   startChatParseScript,
   stopChatParseScript,
+  allStartScript,
+  allStopScript,
 } from "./commands/commandsHandler.js";
 
 const timers = new Map(); //переменная для запуска и остановки setInterval()
