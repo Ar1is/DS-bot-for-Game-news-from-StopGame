@@ -4,7 +4,7 @@ import * as cheerio from "cheerio";
 
 let lastStorageID = null; // переменная для хранения последнего id карточки новости
 
-export async function SendNews(channel) {
+export async function sendNews(channel) {
   try {
     const embed = new EmbedBuilder();
     const response = await axios.get("https://stopgame.ru/news", {

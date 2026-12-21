@@ -4,7 +4,7 @@ import Papa from "papaparse";
 
 const embed2 = new EmbedBuilder();
 let nowDataGazeta = null;
-export async function GazetaParse(channel) {
+export async function gazetaParse(channel) {
   try {
     const url =
       "https://docs.google.com/spreadsheets/d/e/2PACX-1vSn6qDjTQ3PiObOmzzxC-MRi69filLtXK8Ks_oXprKGIipoOrA_CxJrrfzEP64V2IibtkO1A-3raOwg/pub?output=csv";
