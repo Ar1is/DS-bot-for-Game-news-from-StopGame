@@ -278,9 +278,9 @@ export async function stopChatParseScript(interaction, timers, silent = false) {
 export async function allStartScript(interaction, timers) {
   await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
-  await startChatParseScript(interaction, timers, true);
-  await startGazetaParseScript(interaction, timers, true);
-  await startChatParseScript(interaction, timers, true);
+  const newsStatus = await startChatParseScript(interaction, timers, true);
+  const gazetaStatus = await startGazetaParseScript(interaction, timers, true);
+  const logsStatus = await startChatParseScript(interaction, timers, true);
 
   await interaction.editReply({
     content: `**Результат общего запуска:**\n${newsStatus}\n${gazetaStatus}\n${logsStatus}`,
@@ -288,9 +288,9 @@ export async function allStartScript(interaction, timers) {
 }
 
 export async function allStopScript(interaction, timers) {
-  await stopChatParseScript(interaction, timers, true);
-  await stopGazetaParseScript(interaction, timers, true);
-  await stopChatParseScript(interaction, timers, true);
+  const newsStatus = await stopChatParseScript(interaction, timers, true);
+  const gazetaStatus = await stopGazetaParseScript(interaction, timers, true);
+  const logsStatus = await stopChatParseScript(interaction, timers, true);
 
   await interaction.reply({
     content: `**Результат общей остановки:**\n${newsStatus}\n${gazetaStatus}\n${logsStatus}`,
