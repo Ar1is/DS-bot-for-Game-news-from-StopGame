@@ -191,7 +191,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         });
 
         const parseInternal = cron.schedule(
-          "30 * * * *",
+          "* * * * *",
           async () => {
             try {
               const oneDayAgo = Date.now() - 24 * 60 * 60 * 1000;
