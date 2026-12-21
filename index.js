@@ -72,7 +72,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
           flags: MessageFlags.Ephemeral,
         });
 
-        SendNews(channel); //первый раз чтобы сразу запустился
+        await SendNews(channel); //первый раз чтобы сразу запустился
 
         //запускает интервал парсинга сайта
         const newsInternal = setInterval(async () => {
@@ -124,7 +124,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
           flags: MessageFlags.Ephemeral,
         });
 
-        GazetaParse(gazetaChannel);
+        await GazetaParse(gazetaChannel);
 
         const gazetaInternal = setInterval(async () => {
           try {
