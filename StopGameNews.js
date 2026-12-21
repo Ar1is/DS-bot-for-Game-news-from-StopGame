@@ -22,7 +22,6 @@ export async function SendNews(channel) {
       return;
     } // Получаем айди(id) новости
 
-    lastStorageID = newNewsID;
     const newNewsText = latestNewsCard.find("a").eq(1).text(); //Получаем текст новости
 
     let getPicture = latestNewsCard.find("img").attr("src");
@@ -57,6 +56,8 @@ export async function SendNews(channel) {
         .setColor("#990003");
       await channel.send({ embeds: [embed] });
     }
+
+    lastStorageID = newNewsID;
   } catch (error) {
     console.log("произошла ошибка заргузки сайта");
     console.error(error.stack);

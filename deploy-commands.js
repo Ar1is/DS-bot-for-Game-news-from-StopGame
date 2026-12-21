@@ -10,9 +10,24 @@ const commands = [
     name: "start",
     description: "start bot message",
   },
+
   {
     name: "gazetastart",
     description: "Команда рассылающая новость о новой газете",
+  },
+  {
+    name: "gazetastop",
+    description: "Команда отключающая рассылку о новой газете",
+  },
+
+  {
+    name: "parselogsstart",
+    description: "Команда собирающая логи с игрового канала",
+  },
+
+  {
+    name: "parselogsstop",
+    description: "Команда выключающая сбор логов с игрового канала",
   },
 ];
 
