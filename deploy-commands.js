@@ -29,6 +29,15 @@ const commands = [
     name: "parselogsstop",
     description: "Команда выключающая сбор логов с игрового канала",
   },
+  {
+    name: "allstart",
+    description: "Команда включающая все команды",
+  },
+
+  {
+    name: "allstop",
+    description: "Команда выключающая все команды",
+  },
 ];
 
 const rest = new REST({ version: "10" }).setToken(process.env.BOT_TOKEN);

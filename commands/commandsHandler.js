@@ -217,3 +217,15 @@ export async function stopChatParseScript(interaction, timers) {
     flags: MessageFlags.Ephemeral,
   });
 }
+
+export async function allStartScript(interaction, timers) {
+  await startChatParseScript(interaction, timers);
+  await startGazetaParseScript(interaction, timers);
+  await startChatParseScript(interaction, timers);
+}
+
+export async function allStopScript(interaction, timers) {
+  await stopChatParseScript(interaction, timers);
+  await stopGazetaParseScript(interaction, timers);
+  await stopChatParseScript(interaction, timers);
+}

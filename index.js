@@ -54,6 +54,15 @@ client.on(Events.InteractionCreate, async (interaction) => {
         await stopChatParseScript(interaction, timers);
         break;
       }
+      case "allstart": {
+        allStartScript(interaction, timers);
+        break;
+      }
+
+      case "allstop": {
+        allStopScript(interaction, timers);
+        break;
+      }
     }
   } catch (error) {
     console.log("произошла глобальная ошибка в client.on");
