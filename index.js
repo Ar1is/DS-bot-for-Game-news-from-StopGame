@@ -236,11 +236,6 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
         timers.set("logsChat", parseInternal);
 
-        await interaction.reply({
-          content: "бот начал парсить и выводить логи",
-          flags: MessageFlags.Ephemeral,
-        });
-
         break;
       }
 
