@@ -97,9 +97,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         timers.set("news", newsInternal);
         break;
       }
-    }
 
-    switch (interaction.commandName) {
       case "gazetastart": {
         const gazetaChannel = client.channels.cache.get(
           process.env.CHANNEL_GAZETA_ID,
@@ -159,13 +157,10 @@ client.on(Events.InteractionCreate, async (interaction) => {
             flags: MessageFlags.Ephemeral,
           });
         }
-        br;
 
         break;
       }
-    }
 
-    switch (interaction.commandName) {
       case "parselogsstart": {
         if (timers.has("logsChat")) {
           return await interaction.reply({
