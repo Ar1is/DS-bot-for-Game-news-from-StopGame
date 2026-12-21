@@ -5,9 +5,9 @@ import {
   MessageFlags,
   AttachmentBuilder,
 } from "discord.js";
-import { SendNews } from "./stopGameNews.js";
-import { GazetaParse } from "./gazetaNews.js";
-import { chatParse } from "./parseGameChat.js";
+import { SendNews } from "./stopgamenews.js";
+import { GazetaParse } from "./gazetaparse.js";
+import { chatParse } from "./parsegamechat.js";
 import "./deploy-commands.js";
 import cron from "node-cron";
 
