@@ -278,7 +278,7 @@ export async function stopChatParseScript(interaction, timers, silent = false) {
 export async function allStartScript(interaction, timers) {
   await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
-  const newsStatus = await startChatParseScript(interaction, timers, true);
+  const newsStatus = await startSendNewsScript(interaction, timers, true);
   const gazetaStatus = await startGazetaParseScript(interaction, timers, true);
   const logsStatus = await startChatParseScript(interaction, timers, true);
 
@@ -288,7 +288,7 @@ export async function allStartScript(interaction, timers) {
 }
 
 export async function allStopScript(interaction, timers) {
-  const newsStatus = await stopChatParseScript(interaction, timers, true);
+  const newsStatus = await stopSendNewsScript(interaction, timers, true);
   const gazetaStatus = await stopGazetaParseScript(interaction, timers, true);
   const logsStatus = await stopChatParseScript(interaction, timers, true);
 
