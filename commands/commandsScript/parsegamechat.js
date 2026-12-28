@@ -15,7 +15,7 @@ export async function chatParse(channel, time) {
         return dailyMessagesLogs;
       }
 
-      if (!message.content.includes("📢")) continue;
+      if (message.content.includes("Мир сохранен")) continue;
 
       dailyMessagesLogs.push({
         id: message.id,
@@ -23,7 +23,7 @@ export async function chatParse(channel, time) {
           timeZone: "Europe/Moscow",
         }),
         author: message.author.username,
-        text: message.content,
+        text: message.content.replace(/\*\*/g, ""),
       });
     }
     lastId = messages.last().id;
