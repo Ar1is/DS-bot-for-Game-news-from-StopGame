@@ -11,18 +11,20 @@ export async function chatParse(channel, time) {
     if (messages.size === 0) break;
 
     for (const message of messages.values()) {
-      if (message.createdTimestamp >= time) {
-        dailyMessagesLogs.push({
-          id: message.id,
-          date: message.createdAt.toLocaleString("ru-RU", {
-            timeZone: "Europe/Moscow",
-          }),
-          author: message.author.username,
-          text: message.content,
-        });
-      } else {
+      if (message.createdTimestamp < time) {
         return dailyMessagesLogs;
       }
+
+      if (!message.content.includes("📢")) continue;
+
+      dailyMessagesLogs.push({
+        id: message.id,
+        date: message.createdAt.toLocaleString("ru-RU", {
+          timeZone: "Europe/Moscow",
+        }),
+        author: message.author.username,
+        text: message.content,
+      });
     }
     lastId = messages.last().id;
   }
