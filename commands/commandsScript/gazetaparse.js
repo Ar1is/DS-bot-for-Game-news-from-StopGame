@@ -42,7 +42,6 @@ export async function gazetaParse(channel) {
         );
 
       await channel.send({
-        content: `<@&957507659517526067>`,
         embeds: [embed2],
       });
     } else {
